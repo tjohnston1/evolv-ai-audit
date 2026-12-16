@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contractor Self-Audit | EVOLV</title>
+<meta name="description" content="Answer 12 quick questions and see where missed calls, slow replies, quiet estimates and long follow up gaps may be costing your contracting business jobs. Free, takes about 3 minutes.">
+<meta name="theme-color" content="#0B0C0F">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk-variable.woff") format("woff");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/jetbrains-mono-variable.woff") format("woff");font-weight:100 800;font-style:normal;font-display:swap}
+:root{
+  --void:#0B0C0F; --surface:#15171C; --ink:#F2F1EC; --muted:#9A9CA3; --volt:#C8FF2E; --volt-hover:#D6FF5C;
+  --line:rgba(242,241,236,.14); --line-strong:rgba(242,241,236,.34);
+  --warn:#F0B54A; --bad:#FF7A6B; --bad-bg:rgba(255,122,107,.10);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--void);color:var(--ink);font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 56px}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--volt);outline-offset:3px}
+.mono,.label{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.label{font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);margin:0 0 8px}
+.label.volt{color:var(--volt)}
+header.top{border-bottom:1px solid var(--line);padding:14px 16px 24px}
+header.top .wrap{padding-bottom:0}
+.logo{display:inline-block;line-height:0;margin:0 0 18px -6px}
+.logo img{display:block;width:132px;height:auto}
+h1{font-size:clamp(1.9rem,8vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
+header.top p.lead{margin:0;max-width:52ch;font-size:1.06rem;color:var(--ink)}
+h2{font-size:1.35rem;line-height:1.2;letter-spacing:-.01em;margin:36px 0 6px;font-weight:700}
+.area-note{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+fieldset.q{border:1px solid var(--line);background:var(--surface);border-radius:4px;margin:0 0 14px;padding:16px 14px 6px;min-width:0}
+fieldset.q legend{font-weight:600;float:left;width:100%;padding:0;margin:0 0 12px}
+fieldset.q legend+*{clear:both}
+fieldset.q,.field input,.consent input{scroll-margin-top:96px}
+.hint{display:block;font-weight:400;color:var(--muted);font-size:.93rem;margin-top:2px}
+.opt{display:flex;gap:12px;align-items:flex-start;min-height:48px;padding:10px 12px;margin:0 0 10px;border:1px solid var(--line);border-radius:4px;background:var(--void);cursor:pointer}
+.opt:hover{border-color:var(--line-strong)}
+.opt input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--volt)}
+.opt:has(input:checked){border-color:var(--volt);box-shadow:inset 0 0 0 1px var(--volt)}
+.progress{position:sticky;top:0;z-index:5;background:var(--void);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.progress-text{font-size:.78rem;color:var(--muted);margin:0 0 6px;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.12em}
+.bar{height:6px;background:var(--surface);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--volt);width:0;transition:width .25s}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:18px 14px;margin-top:30px}
+.contact h2{margin-top:0}
+.field{margin:0 0 16px}
+.field label{display:block;font-weight:600;margin-bottom:4px}
+.field input[type=text],.field input[type=email]{width:100%;font:inherit;padding:12px;border:1px solid var(--line-strong);border-radius:4px;min-height:48px;background:var(--void);color:var(--ink)}
+.field input:focus{border-color:var(--volt)}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:6px 0 16px}
+.consent input{flex:none;width:22px;height:22px;margin-top:3px;accent-color:var(--volt)}
+.consent label{font-size:.95rem}
+.err{color:var(--bad);font-size:.95rem;margin:4px 0 0;font-weight:600}
+.err-summary{border:2px solid var(--bad);background:var(--bad-bg);border-radius:4px;padding:12px 14px;margin:16px 0}
+.err-summary p{margin:0 0 6px;font-weight:700}
+.err-summary ul{margin:0;padding-left:20px}
+.err-summary a{color:var(--ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button,.btn{font:inherit;font-weight:700;border-radius:4px;border:2px solid transparent;padding:14px 22px;min-height:52px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center;line-height:1.2}
+.primary{background:var(--volt);color:var(--void);border-color:var(--volt);width:100%}
+.primary:hover{background:var(--volt-hover);border-color:var(--volt-hover)}
+.primary[disabled]{opacity:.7;cursor:wait}
+.secondary{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.secondary:hover{border-color:var(--ink)}
+.small{font-size:.88rem;color:var(--muted)}
+.preview-banner{background:rgba(240,181,74,.12);border:1px solid var(--warn);color:var(--ink);padding:10px 14px;border-radius:4px;margin:14px 0;font-size:.95rem}
+/* results */
+#results{display:none}
+#results h2:focus{outline:none}
+.overall{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--volt);border-radius:4px;padding:20px 16px;margin:18px 0}
+.overall .num{font-size:3.4rem;font-weight:700;line-height:1;letter-spacing:-.03em}
+.overall .num small{font-size:1.1rem;font-weight:500;color:var(--muted);letter-spacing:0}
+.overall .big{font-size:1.2rem;font-weight:700;margin:10px 0 6px}
+.overall p{margin:0}
+.slip{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:4px;padding:14px 16px;margin:0 0 20px}
+.slip h3{margin:0 0 6px;font-size:1.1rem}
+.slip ol{margin:0;padding-left:22px}
+.area{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 14px;margin:0 0 14px}
+.area-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.area h3{margin:0;font-size:1.1rem;line-height:1.25}
+.score{font-weight:700;font-size:1.05rem;white-space:nowrap}
+.pill{display:inline-block;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;border:1px solid currentColor;border-radius:2px;padding:2px 8px;margin:8px 0 4px}
+.pill.good{color:var(--volt)} .pill.warn{color:var(--warn)} .pill.bad{color:var(--bad)}
+.meter{height:8px;background:var(--void);border:1px solid var(--line);border-radius:2px;overflow:hidden;margin:6px 0 12px}
+.meter>span{display:block;height:100%}
+.meter .good{background:var(--volt)} .meter .warn{background:var(--warn)} .meter .bad{background:var(--bad)}
+.gap{margin:6px 0 0;border-top:1px solid var(--line)}
+.gap div{padding:12px 0 2px}
+.gap .label{margin:0 0 4px}
+.gap p{margin:0}
+.cta{background:var(--surface);border:1px solid var(--volt);border-radius:4px;padding:22px 16px;margin:26px 0;text-align:center}
+.cta p{margin:0 0 16px;font-size:1.1rem;font-weight:600}
+.cta .btn{background:var(--volt);color:var(--void);border-color:var(--volt);width:100%;max-width:420px}
+.cta .btn:hover{background:var(--volt-hover);border-color:var(--volt-hover)}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.bar>span{transition:none}}
+@media (min-width:600px){.primary{width:auto;min-width:260px}.wrap{padding-left:20px;padding-right:20px}}
+noscript .wrap{padding-top:20px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#main" aria-label="EVOLV"><img src="assets/evolv-wordmark-on-void.png" alt="EVOLV" width="1200" height="498"></a>
+    <div id="intro">
+      <p class="label volt">Free self-audit</p>
+      <h1>Where is your contracting business losing jobs?</h1>
+      <p class="lead">For builders, developers, remodelers and trades. Answer 12 quick questions. You get a score for eight parts of winning and keeping work, and see what each weak spot may be costing you. Free, and about 3 minutes.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <noscript><p><strong>This check needs JavaScript turned on to work.</strong> To get a free audit without it, book a time here. <a href="https://calendar.app.google/TpYPrpAood3G5P3k9">Book my free audit</a>.</p></noscript>
+  <div id="preview-banner" class="preview-banner" hidden>Preview mode. Answers are not being saved yet because the form connection is not set up.</div>
+
+  <section id="quiz" aria-labelledby="quiz-title">
+    <h2 id="quiz-title" style="position:absolute;left:-9999px">Questions</h2>
+    <div class="progress" role="group" aria-label="Progress">
+      <p class="progress-text" id="progress-text" aria-live="polite">0 of 12 answered</p>
+      <div class="bar" aria-hidden="true"><span id="progress-bar"></span></div>
+    </div>
+    <form id="audit-form" novalidate autocomplete="on">
+      <div id="questions"></div>
+
+      <section class="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Where should we send your results?</h2>
+        <p class="area-note">You see your results on the next screen. We ask so we can follow up with you.</p>
+        <div class="field">
+          <label for="f-name">Your first name</label>
+          <input type="text" id="f-name" name="name" autocomplete="given-name" required aria-describedby="e-name">
+          <p class="err" id="e-name" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-business">Business name</label>
+          <input type="text" id="f-business" name="business" autocomplete="organization" required aria-describedby="e-business">
+          <p class="err" id="e-business" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
+          <p class="err" id="e-email" hidden></p>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="f-site" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="consent">
+          <input type="checkbox" id="f-consent" name="consent" required aria-describedby="e-consent">
+          <label for="f-consent">I agree that EVOLV may email me a follow-up about my results. I can opt out at any time.</label>
+        </div>
+        <p class="err" id="e-consent" hidden></p>
+        <div id="err-summary" class="err-summary" role="alert" tabindex="-1" hidden></div>
+        <button type="submit" class="primary" id="submit-btn">See my results</button>
+      </section>
+    </form>
+  </section>
+
+  <section id="results" aria-labelledby="results-title">
+    <h2 id="results-title" tabindex="-1">Your results</h2>
+    <div id="results-body"></div>
+  </section>
+
+  <footer>
+    <p class="small">Your results rest only on the answers you gave. This check is a starting point, not a measurement of your actual results.</p>
+    <p class="small">We use your details only to follow up about this check, and you can opt out of emails at any time.</p>
+    <p class="small">EVOLV</p>
+  </footer>
+</main>
+
+<script>
+/* ===== CONFIG: filled in by tools/configure.py. Leave as is until then. ===== */
+var CONFIG = {
+  formAction: "https://docs.google.com/forms/d/e/1FAIpQLSdZuCUNFkYWXN75eVzFT6hQP_0HWTUAs-mfW6XQ_xwTgpr6GA/formResponse",
+  fields: { name: "entry.43953045", business: "entry.1894229881", email: "entry.1810790367", overall: "entry.1819028674", areas: "entry.176367314", answers: "entry.1522699772" },
+  bookingUrl: "https://calendar.app.google/TpYPrpAood3G5P3k9"
+};
+/* ===== END CONFIG ===== */
+
+/* CORE:START */
+var AREAS = [
+  { id: "leads", name: "Lead response speed", order: 1 },
+  { id: "calls", name: "Missed calls", order: 2 },
+  { id: "longcycle", name: "Follow up over long sales cycles", order: 3 },
+  { id: "estimates", name: "Estimate and quote follow up", order: 4 },
+  { id: "reviews", name: "Reviews and referrals", order: 5 },
+  { id: "scheduling", name: "Scheduling site visits and jobs", order: 6 },
+  { id: "updates", name: "Job updates to clients", order: 7 },
+  { id: "admin", name: "Admin and knowing your numbers", order: 8 }
+];
+
+/* Each question has 4 answers worth 3, 2, 1 or 0. The "gap" copy shows only for a weak area and only
+   the likely cost, the outcome and the type of solution. Never steps, tools, scripts or timings. */
+var QUESTIONS = [
+  { id: "q1", area: "leads", short: "New inquiry response speed",
+    text: "A new inquiry comes in during the working day, by call, form, email or message. How soon does that person usually hear back from you?",
+    options: [
+      { pts: 3, label: "Right away, nearly every time", short: "Right away" },
+      { pts: 2, label: "Within a few hours", short: "Within a few hours" },
+      { pts: 1, label: "Usually by the next day", short: "By the next day" },
+      { pts: 0, label: "It depends how busy we are, and some never get a reply", short: "Depends, some never get a reply" } ],
+    gap: {
+      cost: "Slow replies to new inquiries are likely costing you projects, because many people go with whoever gets back to them first.",
+      outcome: "Every new inquiry hears from you quickly, while they are still deciding who to hire.",
+      solution: "An automated lead response system that replies to every new inquiry right away." } },
+  { id: "q2", area: "leads", short: "Inquiry after hours or weekend",
+    text: "Someone reaches out in the evening, on a weekend or while you are away. What usually happens?",
+    options: [
+      { pts: 3, label: "They get a reply the same day, so they are not left waiting", short: "Same day reply" },
+      { pts: 2, label: "We reply first thing the next working day", short: "Next working day" },
+      { pts: 1, label: "We get to it when we can, sometimes days later", short: "When we can, sometimes days" },
+      { pts: 0, label: "Nothing is set up, and some go unanswered", short: "Nothing set up, some unanswered" } ],
+    gap: {
+      cost: "Inquiries that come in outside working time or on weekends may be going to another builder or contractor, so you likely lose work you never knew about.",
+      outcome: "People feel looked after even when your office is closed.",
+      solution: "An evening and weekend response system that acknowledges every inquiry and starts the conversation." } },
+  { id: "q3", area: "calls", short: "Call missed while on a job",
+    text: "You or your crew are on a job site and a call comes in that nobody can take. What usually happens?",
+    options: [
+      { pts: 3, label: "The caller hears back from us soon, even when we cannot pick up", short: "Caller hears back soon" },
+      { pts: 2, label: "We call back later the same day", short: "Call back same day" },
+      { pts: 1, label: "We call back when we get to it, sometimes the next day or later", short: "Call back when we get to it" },
+      { pts: 0, label: "Some missed calls never get a call back", short: "Some never get a call back" } ],
+    gap: {
+      cost: "Missed calls while you are on a job are likely costing you work, because callers often move on to the next builder or contractor who answers.",
+      outcome: "Every caller hears back from you quickly, even when you cannot pick up.",
+      solution: "An automated missed call follow up system." } },
+  { id: "q4", area: "longcycle", short: "Prospect not ready for months",
+    text: "A prospect is interested, but the build or project is months away. How do you stay in touch until they are ready?",
+    options: [
+      { pts: 3, label: "We stay in touch on a regular rhythm until they decide", short: "Regular rhythm until they decide" },
+      { pts: 2, label: "We check in once or twice", short: "Once or twice" },
+      { pts: 1, label: "Only if they reach out, or if we happen to remember", short: "Only if they reach out or we remember" },
+      { pts: 0, label: "We wait for them to come back to us", short: "Wait for them" } ],
+    gap: {
+      cost: "Long gaps between first contact and a decision are likely costing you projects, because interested buyers may forget you or choose a builder who stayed in touch.",
+      outcome: "Prospects remember you through a long decision, and more of them come back when they are ready to build.",
+      solution: "An automated long term nurture follow up system that keeps you in front of prospects until they are ready." } },
+  { id: "q5", area: "longcycle", short: "Knowing where each prospect stands",
+    text: "How well do you know where each open prospect or lead stands right now?",
+    options: [
+      { pts: 3, label: "Very well, every open prospect is tracked and has a planned follow up", short: "Every prospect tracked" },
+      { pts: 2, label: "Mostly, a few slip through the cracks", short: "Mostly, a few slip" },
+      { pts: 1, label: "Not well, it lives in my head or in scattered notes", short: "In my head or scattered notes" },
+      { pts: 0, label: "I could not tell you who is still open", short: "Could not say who is open" } ],
+    gap: {
+      cost: "When open prospects are not tracked, some likely go quiet and are forgotten, and those are projects that may have been yours.",
+      outcome: "You always know who is still deciding and who needs attention next.",
+      solution: "A lead tracking and follow up system that keeps every open prospect visible and moving." } },
+  { id: "q6", area: "estimates", short: "Estimate or proposal goes quiet",
+    text: "A customer or client gets your estimate or proposal and then goes quiet. What happens?",
+    options: [
+      { pts: 3, label: "We follow up more than once, on a regular rhythm", short: "Follow up more than once" },
+      { pts: 2, label: "We follow up once", short: "One follow up" },
+      { pts: 1, label: "Only if we happen to remember", short: "Only if we remember" },
+      { pts: 0, label: "Nothing, we wait for them to come back to us", short: "Nothing, wait for them" } ],
+    gap: {
+      cost: "Estimates and proposals that go quiet with no follow up are likely costing you work you have already done the hard part of quoting.",
+      outcome: "More of your estimates get a clear yes or no, and fewer slowly go cold.",
+      solution: "An automated estimate follow up system that follows up on every open estimate." } },
+  { id: "q7", area: "estimates", short: "Estimate turnaround",
+    text: "After someone asks for an estimate or quote, how soon do they usually get it?",
+    options: [
+      { pts: 3, label: "Promptly, while they are still keen", short: "Promptly" },
+      { pts: 2, label: "Within a few days", short: "Within a few days" },
+      { pts: 1, label: "It often takes longer than we would like", short: "Longer than we would like" },
+      { pts: 0, label: "Some requests never get an estimate", short: "Some never get one" } ],
+    gap: {
+      cost: "Slow estimates are likely costing you jobs, because customers may book whoever sends a number first.",
+      outcome: "Prospects get your estimate while they are still deciding.",
+      solution: "A faster, more reliable estimating process backed by automation." } },
+  { id: "q8", area: "reviews", short: "Asking finished clients for a review",
+    text: "After a job is finished, how often does the client get asked for a review?",
+    options: [
+      { pts: 3, label: "After nearly every finished job", short: "Nearly every job" },
+      { pts: 2, label: "Sometimes, when we remember", short: "Sometimes" },
+      { pts: 1, label: "Rarely", short: "Rarely" },
+      { pts: 0, label: "Never", short: "Never" } ],
+    gap: {
+      cost: "Finished jobs that never lead to a review may be costing you new clients, because people often compare builders and contractors by what past clients say.",
+      outcome: "A steady flow of fresh reviews from clients you have already served.",
+      solution: "An automated review request system that asks every finished client for a review." } },
+  { id: "q9", area: "reviews", short: "Referrals from past clients and partners",
+    text: "How often do past clients, builders, designers or trade partners send you referrals?",
+    options: [
+      { pts: 3, label: "Regularly, referrals are a real source of our work", short: "Regularly" },
+      { pts: 2, label: "Now and then", short: "Now and then" },
+      { pts: 1, label: "Rarely", short: "Rarely" },
+      { pts: 0, label: "Almost never, and we do not ask", short: "Almost never, we do not ask" } ],
+    gap: {
+      cost: "Few referrals may mean happy past clients and partners are never asked, so you likely miss work that would have come from people who already trust you.",
+      outcome: "Past clients and partners send more of the right people your way.",
+      solution: "A referral follow up system that keeps you in touch with past clients and partners." } },
+  { id: "q10", area: "scheduling", short: "Booking site visits and appointments",
+    text: "How do site visits, estimate appointments and job start dates get booked and kept on track?",
+    options: [
+      { pts: 3, label: "Booked cleanly, and people get reminders so few are missed", short: "Booked cleanly, reminders" },
+      { pts: 2, label: "Booked, but we chase confirmations ourselves", short: "Booked, chase confirmations" },
+      { pts: 1, label: "It is messy, and appointments sometimes get missed or double booked", short: "Messy, some missed" },
+      { pts: 0, label: "It is mostly phone tag and memory", short: "Phone tag and memory" } ],
+    gap: {
+      cost: "Missed or muddled appointments are likely costing you time and jobs, and they may leave clients unsure how organized you are.",
+      outcome: "Site visits and start dates are booked and kept, with fewer no shows and mix ups.",
+      solution: "An automated booking and appointment reminder system." } },
+  { id: "q11", area: "updates", short: "Progress updates during a job",
+    text: "While a job is underway, how do clients hear about progress, changes or delays?",
+    options: [
+      { pts: 3, label: "They get updates without having to chase us", short: "Updates without chasing" },
+      { pts: 2, label: "We update them when they ask, or when we have a moment", short: "When they ask or we have a moment" },
+      { pts: 1, label: "Rarely, unless something goes wrong", short: "Rarely" },
+      { pts: 0, label: "Clients often chase us for news", short: "Clients chase us" } ],
+    gap: {
+      cost: "Clients who have to chase for updates may lose confidence, and the chasing likely takes time away from the job.",
+      outcome: "Clients know where their project stands, and spend less time chasing you.",
+      solution: "An automated client update system that keeps clients informed as the work moves along." } },
+  { id: "q12", area: "admin", short: "Repetitive admin and key numbers",
+    text: "How much of your week goes to repetitive admin, like re-typing job details, updating schedules or pulling together your numbers?",
+    options: [
+      { pts: 3, label: "Very little, and I can see our key numbers at a glance", short: "Very little, numbers at a glance" },
+      { pts: 2, label: "Some, but we manage it", short: "Some, manageable" },
+      { pts: 1, label: "A lot, it eats into most of our days", short: "A lot, most days" },
+      { pts: 0, label: "Most of the working week, and we are still behind", short: "Most of the week, still behind" } ],
+    gap: {
+      cost: "Repetitive admin is likely taking time that would be better spent on jobs, estimates or time off, and without clear numbers slow patches may go unnoticed.",
+      outcome: "Routine paperwork gets handled in the background, and the numbers that matter are easy to see.",
+      solution: "An automated admin system that carries job details from one task to the next, plus simple reporting on the numbers that matter." } }
+];
+
+var STRONG = 75, MID = 50;
+
+function bandFor(score) {
+  if (score >= STRONG) return { key: "good", label: "Strong" };
+  if (score >= MID) return { key: "warn", label: "Needs attention" };
+  return { key: "bad", label: "Likely costing you here" };
+}
+
+/* answers: { q1: 0..3, ... } using option points. Returns scores and gap copy for weak areas. */
+function computeResults(answers) {
+  var areaResults = AREAS.map(function (a) {
+    var qs = QUESTIONS.filter(function (q) { return q.area === a.id; });
+    var got = 0, max = 0, weakest = null;
+    qs.forEach(function (q) {
+      var p = answers[q.id];
+      got += p; max += 3;
+      if (p < 3 && (weakest === null || p < answers[weakest.id])) weakest = q;
+    });
+    var score = Math.round((got / max) * 100);
+    return { id: a.id, name: a.name, order: a.order, score: score, band: bandFor(score), gap: (score < STRONG && weakest) ? weakest.gap : null };
+  });
+  var overall = Math.round(areaResults.reduce(function (s, r) { return s + r.score; }, 0) / areaResults.length);
+  var slips = areaResults.filter(function (r) { return r.score < STRONG; })
+    .sort(function (x, y) { return x.score - y.score || x.order - y.order; })
+    .slice(0, 3);
+  var headline;
+  if (overall >= 80) headline = "Strong overall, with a few small gaps worth a look.";
+  else if (overall >= 60) headline = "A decent base, with clear gaps that are likely costing you jobs.";
+  else if (overall >= 40) headline = "You are likely losing jobs in several places.";
+  else headline = "Several gaps are likely costing you jobs right now.";
+  return { overall: overall, overallBand: bandFor(overall), headline: headline, areas: areaResults, slips: slips };
+}
+/* CORE:END */
+
+/* Text that goes to the form sheet */
+function buildPayload(answers, res, contact, ref) {
+  var areaText = res.areas.map(function (r) { return r.name + " " + r.score; }).join(" | ");
+  var gaps = res.slips.length ? res.slips.map(function (r) { return r.name; }).join(", ") : "none below 75";
+  var ans = QUESTIONS.map(function (q, i) {
+    var opt = q.options.filter(function (o) { return o.pts === answers[q.id]; })[0];
+    return (i + 1) + ". " + q.short + " = " + opt.short;
+  }).join(" | ");
+  if (ref) ans += " | ref=" + ref;
+  return {
+    name: contact.name, business: contact.business, email: contact.email,
+    overall: String(res.overall),
+    areas: "Contractor audit | " + areaText + " | Biggest gaps: " + gaps,
+    answers: ans
+  };
+}
+
+(function () {
+  if (typeof document === "undefined") return;
+  var qWrap = document.getElementById("questions");
+  var form = document.getElementById("audit-form");
+  var answers = {};
+
+  // Build questions grouped by area, in questionnaire order
+  var seen = {}, partNo = 0;
+  QUESTIONS.forEach(function (q, idx) {
+    if (!seen[q.area]) {
+      seen[q.area] = true; partNo++;
+      var a = AREAS.filter(function (x) { return x.id === q.area; })[0];
+      var lb = document.createElement("p"); lb.className = "label volt"; lb.style.margin = "36px 0 0"; lb.textContent = "Part " + partNo + " of " + AREAS.length;
+      qWrap.appendChild(lb);
+      var h = document.createElement("h2");
+      h.style.marginTop = "6px";
+      h.textContent = a.name;
+      qWrap.appendChild(h);
+    }
+    var fs = document.createElement("fieldset");
+    fs.className = "q"; fs.id = "fs-" + q.id;
+    var lg = document.createElement("legend");
+    lg.appendChild(document.createTextNode((idx + 1) + ". " + q.text));
+    if (q.hint) { var hs = document.createElement("span"); hs.className = "hint"; hs.textContent = q.hint; lg.appendChild(hs); }
+    fs.appendChild(lg);
+    q.options.forEach(function (o, oi) {
+      var lab = document.createElement("label"); lab.className = "opt";
+      var inp = document.createElement("input"); inp.type = "radio"; inp.name = q.id; inp.value = String(o.pts);
+      inp.id = q.id + "-" + oi;
+      inp.addEventListener("change", function () { answers[q.id] = o.pts; clearQErr(q.id); updateProgress(); });
+      var sp = document.createElement("span"); sp.textContent = o.label;
+      lab.appendChild(inp); lab.appendChild(sp); fs.appendChild(lab);
+    });
+    var er = document.createElement("p"); er.className = "err"; er.id = "e-" + q.id; er.hidden = true; fs.appendChild(er);
+    qWrap.appendChild(fs);
+  });
+
+  function clearQErr(id) { var e = document.getElementById("e-" + id); if (e) { e.hidden = true; e.textContent = ""; } }
+  function updateProgress() {
+    var n = Object.keys(answers).length;
+    document.getElementById("progress-text").textContent = n + " of " + QUESTIONS.length + " answered";
+    document.getElementById("progress-bar").style.width = (n / QUESTIONS.length * 100) + "%";
+  }
+
+  var configured = !!(CONFIG.formAction && CONFIG.fields.name && CONFIG.fields.business && CONFIG.fields.email &&
+    CONFIG.fields.overall && CONFIG.fields.areas && CONFIG.fields.answers);
+  if (!configured) document.getElementById("preview-banner").hidden = false;
+
+  var params = new URLSearchParams(location.search);
+  var ref = (params.get("ref") || params.get("src") || "").replace(/[^\w\-\.]/g, "").slice(0, 40);
+
+  function setErr(id, msg, inputId) {
+    var e = document.getElementById(id); e.textContent = msg; e.hidden = false;
+    if (inputId) { var i = document.getElementById(inputId); if (i) i.setAttribute("aria-invalid", "true"); }
+  }
+  function clearErr(id, inputId) {
+    var e = document.getElementById(id); e.textContent = ""; e.hidden = true;
+    if (inputId) { var i = document.getElementById(inputId); if (i) i.removeAttribute("aria-invalid"); }
+  }
+
+  function validate() {
+    var problems = [];
+    QUESTIONS.forEach(function (q, i) {
+      if (answers[q.id] === undefined) {
+        setErr("e-" + q.id, "Please choose an answer.");
+        problems.push({ text: "Question " + (i + 1), target: q.id + "-0" });
+      } else clearQErr(q.id);
+    });
+    var name = document.getElementById("f-name").value.trim();
+    var biz = document.getElementById("f-business").value.trim();
+    var email = document.getElementById("f-email").value.trim();
+    var consent = document.getElementById("f-consent").checked;
+    if (!name) { setErr("e-name", "Please enter your first name.", "f-name"); problems.push({ text: "Your first name", target: "f-name" }); } else clearErr("e-name", "f-name");
+    if (!biz) { setErr("e-business", "Please enter your business name.", "f-business"); problems.push({ text: "Business name", target: "f-business" }); } else clearErr("e-business", "f-business");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setErr("e-email", "Please enter a valid email address.", "f-email"); problems.push({ text: "Email", target: "f-email" }); } else clearErr("e-email", "f-email");
+    if (!consent) { setErr("e-consent", "Please tick the box to continue.", "f-consent"); problems.push({ text: "Follow-up email agreement", target: "f-consent" }); } else clearErr("e-consent", "f-consent");
+    return { problems: problems, contact: { name: name, business: biz, email: email } };
+  }
+
+  function showSummary(problems) {
+    var box = document.getElementById("err-summary");
+    box.innerHTML = "";
+    var p = document.createElement("p"); p.textContent = "Please fix " + problems.length + (problems.length === 1 ? " item" : " items") + " to see your results."; box.appendChild(p);
+    var ul = document.createElement("ul");
+    problems.forEach(function (pr) {
+      var li = document.createElement("li"); var a = document.createElement("a"); a.href = "#" + pr.target; a.textContent = pr.text;
+      a.addEventListener("click", function (ev) { ev.preventDefault(); var t = document.getElementById(pr.target); if (t) { t.focus(); t.scrollIntoView({ block: "center" }); } });
+      li.appendChild(a); ul.appendChild(li);
+    });
+    box.appendChild(ul); box.hidden = false;
+  }
+
+  function submitToForm(payload) {
+    if (!configured) return;
+    var body = new URLSearchParams();
+    Object.keys(CONFIG.fields).forEach(function (k) { body.append(CONFIG.fields[k], payload[k]); });
+    try {
+      fetch(CONFIG.formAction, { method: "POST", mode: "no-cors", keepalive: true,
+        headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() }).catch(function () {});
+    } catch (e) { /* results still show */ }
+  }
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+  function renderResults(res, contact) {
+    var body = document.getElementById("results-body");
+    body.innerHTML = "";
+    var first = contact.name.split(/\s+/)[0];
+    body.appendChild(el("p", "", first + ", here is how " + contact.business + " scored. This is based only on your answers."));
+
+    var ov = el("div", "overall");
+    ov.appendChild(el("p", "label", "Overall score"));
+    var num = el("div", "num"); num.appendChild(document.createTextNode(String(res.overall))); num.appendChild(el("small", "", " out of 100"));
+    ov.appendChild(num);
+    ov.appendChild(el("div", "big", res.overallBand.label === "Strong" ? "Strong overall" : res.overallBand.label === "Needs attention" ? "Room to grow" : "Big gaps to close"));
+    ov.appendChild(el("p", "", res.headline));
+    body.appendChild(ov);
+
+    var slip = el("div", "slip");
+    if (res.slips.length) {
+      slip.appendChild(el("h3", "", "Where jobs are most likely slipping away"));
+      var ol = el("ol");
+      res.slips.forEach(function (r) { ol.appendChild(el("li", "", r.name + " (" + r.score + " out of 100)")); });
+      slip.appendChild(ol);
+    } else {
+      slip.appendChild(el("h3", "", "No major gaps showed up"));
+      slip.appendChild(el("p", "", "Every area scored well."));
+    }
+    body.appendChild(slip);
+
+    body.appendChild(el("h2", "", "Your score by area"));
+    res.areas.forEach(function (r) {
+      var card = el("div", "area");
+      var head = el("div", "area-head");
+      head.appendChild(el("h3", "", r.name));
+      head.appendChild(el("span", "score", r.score + " out of 100"));
+      card.appendChild(head);
+      card.appendChild(el("span", "pill " + r.band.key, r.band.label));
+      var m = el("div", "meter"); m.setAttribute("aria-hidden", "true");
+      var f = el("span", r.band.key); f.style.width = Math.max(r.score, 3) + "%"; m.appendChild(f); card.appendChild(m);
+      if (r.gap) {
+        var g = el("div", "gap");
+        [["What it is likely costing you", r.gap.cost], ["The outcome you could have", r.gap.outcome], ["The type of solution", r.gap.solution]].forEach(function (row) {
+          var d = el("div"); d.appendChild(el("p", "label", row[0])); d.appendChild(el("p", "", row[1])); g.appendChild(d);
+        });
+        card.appendChild(g);
+      } else {
+        card.appendChild(el("p", "", "Nothing to flag here. This area looks solid for now."));
+      }
+      body.appendChild(card);
+    });
+
+    var cta = el("div", "cta");
+    cta.appendChild(el("p", "", "Want a closer look at where jobs may be slipping? Walk through your results with us on a free audit."));
+    var a = el("a", "btn", "Book my free audit"); a.href = CONFIG.bookingUrl; a.target = "_blank"; a.rel = "noopener";
+    cta.appendChild(a); body.appendChild(cta);
+
+    var again = el("button", "secondary", "Start over"); again.type = "button";
+    again.addEventListener("click", function () { location.reload(); });
+    body.appendChild(again);
+
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("results").style.display = "block";
+    var t = document.getElementById("results-title"); t.scrollIntoView(); t.focus();
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    document.getElementById("err-summary").hidden = true;
+    var v = validate();
+    if (v.problems.length) {
+      showSummary(v.problems);
+      var box = document.getElementById("err-summary"); box.scrollIntoView({ block: "center" }); box.focus();
+      return;
+    }
+    var res = computeResults(answers);
+    var spam = document.getElementById("f-site").value.trim() !== "";
+    var btn = document.getElementById("submit-btn"); btn.disabled = true;
+    if (!spam) submitToForm(buildPayload(answers, res, v.contact, ref));
+    renderResults(res, v.contact);
+  });
+})();
+</script>
+</body>
+</html>
