@@ -94,6 +94,9 @@ button,.btn{font:inherit;font-weight:700;border-radius:4px;border:2px solid tran
 .gap div{padding:12px 0 2px}
 .gap .label{margin:0 0 4px}
 .gap p{margin:0}
+.rec{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--volt);border-radius:4px;padding:16px 16px;margin:26px 0 0}
+.rec .rec-title{font-size:1.15rem;font-weight:700;margin:0 0 6px}
+.rec p{margin:0}
 .cta{background:var(--surface);border:1px solid var(--volt);border-radius:4px;padding:22px 16px;margin:26px 0;text-align:center}
 .cta p{margin:0 0 16px;font-size:1.1rem;font-weight:600}
 .cta .btn{background:var(--volt);color:var(--void);border-color:var(--volt);width:100%;max-width:420px}
@@ -188,8 +191,8 @@ var AREAS = [
   { id: "estimates", name: "Estimate and quote follow up", order: 4 },
   { id: "reviews", name: "Reviews and referrals", order: 5 },
   { id: "scheduling", name: "Scheduling site visits and jobs", order: 6 },
-  { id: "updates", name: "Job updates to clients", order: 7 },
-  { id: "admin", name: "Admin and knowing your numbers", order: 8 }
+  { id: "updates", name: "Being found online", order: 7 },
+  { id: "admin", name: "Knowing where your leads come from", order: 8 }
 ];
 
 /* Each question has 4 answers worth 3, 2, 1 or 0. The "gap" copy shows only for a weak area and only
@@ -205,7 +208,7 @@ var QUESTIONS = [
     gap: {
       cost: "Slow replies to new inquiries are likely costing you projects, because many people go with whoever gets back to them first.",
       outcome: "Every new inquiry hears from you quickly, while they are still deciding who to hire.",
-      solution: "A speed to lead system that replies to every new inquiry in under a minute." } },
+      solution: "A lead capture and follow up system that responds to every new inquiry right away." } },
   { id: "q2", area: "leads", short: "Inquiry after hours or weekend",
     text: "Someone reaches out in the evening, on a weekend or while you are away. What usually happens?",
     options: [
@@ -216,7 +219,7 @@ var QUESTIONS = [
     gap: {
       cost: "Inquiries that come in outside working time or on weekends may be going to another builder or contractor, so you likely lose work you never knew about.",
       outcome: "People feel looked after even when your office is closed.",
-      solution: "An automated receptionist and booking system that answers every inquiry, even evenings and weekends." } },
+      solution: "A lead capture and follow up system that answers every new inquiry, even evenings and weekends." } },
   { id: "q3", area: "calls", short: "Call missed while on a job",
     text: "You or your crew are on a job site and a call comes in that nobody can take. What usually happens?",
     options: [
@@ -227,7 +230,7 @@ var QUESTIONS = [
     gap: {
       cost: "Missed calls while you are on a job are likely costing you work, because callers often move on to the next builder or contractor who answers.",
       outcome: "Every caller hears back from you quickly, even when you cannot pick up.",
-      solution: "An automated missed call follow up system." } },
+      solution: "A lead capture and follow up system that gets back to every missed caller." } },
   { id: "q4", area: "longcycle", short: "Prospect not ready for months",
     text: "A prospect is interested, but the build or project is months away. How do you stay in touch until they are ready?",
     options: [
@@ -238,7 +241,7 @@ var QUESTIONS = [
     gap: {
       cost: "Long gaps between first contact and a decision are likely costing you projects, because interested buyers may forget you or choose a builder who stayed in touch.",
       outcome: "Prospects remember you through a long decision, and more of them come back when they are ready to build.",
-      solution: "A long builder nurture system that keeps you in front of prospects until they are ready." } },
+      solution: "A follow up and nurture system that keeps you in front of every prospect until they are ready." } },
   { id: "q5", area: "longcycle", short: "Knowing where each prospect stands",
     text: "How well do you know where each open prospect or lead stands right now?",
     options: [
@@ -249,7 +252,7 @@ var QUESTIONS = [
     gap: {
       cost: "When open prospects are not tracked, some likely go quiet and are forgotten, and those are projects that may have been yours.",
       outcome: "You always know who is still deciding and who needs attention next.",
-      solution: "A CRM and pipeline system with lead source tracking on every lead." } },
+      solution: "A follow up and nurture system that works every open lead until you close, with reporting on where each lead came from." } },
   { id: "q6", area: "estimates", short: "Estimate or proposal goes quiet",
     text: "A customer or client gets your estimate or proposal and then goes quiet. What happens?",
     options: [
@@ -260,7 +263,7 @@ var QUESTIONS = [
     gap: {
       cost: "Estimates and proposals that go quiet with no follow up are likely costing you work you have already done the hard part of quoting.",
       outcome: "More of your estimates get a clear yes or no, and fewer slowly go cold.",
-      solution: "An automated estimate follow up system that follows up on every open estimate." } },
+      solution: "A follow up and nurture system that works every open estimate until the client says yes or no." } },
   { id: "q7", area: "estimates", short: "Estimate turnaround",
     text: "After someone asks for an estimate or quote, how soon do they usually get it?",
     options: [
@@ -271,7 +274,7 @@ var QUESTIONS = [
     gap: {
       cost: "Slow estimates are likely costing you jobs, because customers may book whoever sends a number first.",
       outcome: "Prospects get your estimate while they are still deciding.",
-      solution: "A pipeline system that flags every estimate still waiting to go out." } },
+      solution: "A follow up and nurture system that keeps every prospect warm from the estimate request until you close." } },
   { id: "q8", area: "reviews", short: "Asking finished clients for a review",
     text: "After a job is finished, how often does the client get asked for a review?",
     options: [
@@ -282,7 +285,7 @@ var QUESTIONS = [
     gap: {
       cost: "Finished jobs that never lead to a review may be costing you new clients, because people often compare builders and contractors by what past clients say.",
       outcome: "A steady flow of fresh reviews from clients you have already served.",
-      solution: "A review and referral request system that asks every finished client." } },
+      solution: "A reviews system that asks every finished client." } },
   { id: "q9", area: "reviews", short: "Referrals from past clients and partners",
     text: "How often do past clients, builders, designers or trade partners send you referrals?",
     options: [
@@ -293,7 +296,7 @@ var QUESTIONS = [
     gap: {
       cost: "Few referrals may mean happy past clients and partners are never asked, so you likely miss work that would have come from people who already trust you.",
       outcome: "Past clients and partners send more of the right people your way.",
-      solution: "A referral and reactivation system that keeps past clients and partners sending work." } },
+      solution: "A reviews and referrals system that keeps past clients and partners sending you new leads." } },
   { id: "q10", area: "scheduling", short: "Booking site visits and appointments",
     text: "How do site visits, estimate appointments and job start dates get booked and kept on track?",
     options: [
@@ -304,29 +307,29 @@ var QUESTIONS = [
     gap: {
       cost: "Missed or muddled appointments are likely costing you time and jobs, and they may leave clients unsure how organized you are.",
       outcome: "Site visits and start dates are booked and kept, with fewer no shows and mix ups.",
-      solution: "An automated booking and appointment reminder system." } },
-  { id: "q11", area: "updates", short: "Progress updates during a job",
-    text: "While a job is underway, how do clients hear about progress, changes or delays?",
+      solution: "A follow up and nurture system that keeps every prospect moving from first inquiry to a booked site visit." } },
+  { id: "q11", area: "updates", short: "Being found online",
+    text: "When someone nearby looks online for a builder, remodeler or trade like yours, how easy is it for them to find you and get in touch?",
     options: [
-      { pts: 3, label: "They get updates without having to chase us", short: "Updates without chasing" },
-      { pts: 2, label: "We update them when they ask, or when we have a moment", short: "When they ask or we have a moment" },
-      { pts: 1, label: "Rarely, unless something goes wrong", short: "Rarely" },
-      { pts: 0, label: "Clients often chase us for news", short: "Clients chase us" } ],
+      { pts: 3, label: "Easy, we show up and people can reach us without trouble", short: "Easy to find and reach" },
+      { pts: 2, label: "We show up sometimes, but it is uneven", short: "Sometimes, uneven" },
+      { pts: 1, label: "Hard, we are easy to miss", short: "Hard, easy to miss" },
+      { pts: 0, label: "We are rarely found online, and few inquiries come from there", short: "Rarely found online" } ],
     gap: {
-      cost: "Clients who have to chase for updates may lose confidence, and the chasing likely takes time away from the job.",
-      outcome: "Clients know where their project stands, and spend less time chasing you.",
-      solution: "An automated client update system built into your CRM and pipeline." } },
-  { id: "q12", area: "admin", short: "Repetitive admin and key numbers",
-    text: "How much of your week goes to repetitive admin, like re-typing job details, updating schedules or pulling together your numbers?",
+      cost: "Being hard to find online is likely costing you inquiries, because people often hire a builder or contractor they can find and reach.",
+      outcome: "People nearby can find you and reach out when they are ready to hire.",
+      solution: "A local visibility and content process that brings steady inquiries, backed by a reviews system." } },
+  { id: "q12", area: "admin", short: "Knowing where leads come from",
+    text: "How well do you know which sources bring in your leads, and which of those leads turn into jobs?",
     options: [
-      { pts: 3, label: "Very little, and I can see our key numbers at a glance", short: "Very little, numbers at a glance" },
-      { pts: 2, label: "Some, but we manage it", short: "Some, manageable" },
-      { pts: 1, label: "A lot, it eats into most of our days", short: "A lot, most days" },
-      { pts: 0, label: "Most of the working week, and we are still behind", short: "Most of the week, still behind" } ],
+      { pts: 3, label: "Very well, we know where our best leads come from", short: "Very well" },
+      { pts: 2, label: "Mostly, we have a rough idea", short: "Mostly, a rough idea" },
+      { pts: 1, label: "Not well, we rarely look at where leads come from", short: "Not well" },
+      { pts: 0, label: "We could not say where our leads come from", short: "Could not say" } ],
     gap: {
-      cost: "Repetitive admin is likely taking time that would be better spent on jobs, estimates or time off, and without clear numbers slow patches may go unnoticed.",
-      outcome: "Routine paperwork gets handled in the background, and the numbers that matter are easy to see.",
-      solution: "A CRM and pipeline that carries job details forward for you, plus a reporting dashboard on the numbers that matter." } }
+      cost: "When you do not know where your leads come from, time and money may go to sources that rarely turn into jobs.",
+      outcome: "You know which sources bring the right leads, so your marketing goes where it pays off.",
+      solution: "Ads management and lead capture with reporting on where every lead came from." } }
 ];
 
 var STRONG = 75, MID = 50;
@@ -531,6 +534,16 @@ function buildPayload(answers, res, contact, ref) {
       }
       body.appendChild(card);
     });
+
+    var rec = el("div", "rec");
+    rec.appendChild(el("p", "label volt", "Recommended for you"));
+    rec.appendChild(el("p", "rec-title", "EVOLV Lead Generation and Marketing, with the follow up system included."));
+    var gapNames = res.slips.map(function (r) { return r.name; });
+    var gapList = gapNames.length > 1 ? gapNames.slice(0, -1).join(", ") + " and " + gapNames[gapNames.length - 1] : gapNames[0];
+    rec.appendChild(el("p", "", res.slips.length
+      ? "It brings in more of the right inquiries and follows up with every lead until you close, which speaks to your biggest gaps in " + gapList + "."
+      : "It brings in more of the right inquiries and follows up with every lead until you close, so a strong business can keep growing."));
+    body.appendChild(rec);
 
     var cta = el("div", "cta");
     cta.appendChild(el("p", "", "Want a closer look at where jobs may be slipping? Walk through your results with us on a free audit."));
